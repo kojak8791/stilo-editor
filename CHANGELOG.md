@@ -6,6 +6,11 @@ All notable changes to `stilo-editor`. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Table handles: the handles of the column and of the table were drawn over the row menu when it
+  opened upwards. They now stay under every menu and the find bar.
+
 ## [0.5.0] - 2026-11-26
 
 A compact toolbar for phones and narrow panels, figures with captions and an image dialog, and a

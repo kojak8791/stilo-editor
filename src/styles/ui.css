@@ -931,7 +931,8 @@
   position: absolute;
   top: 0;
   left: 0;
-  z-index: var(--stilo-z-popover);
+  /* Under every menu and the find bar, whatever their order in the DOM. */
+  z-index: calc(var(--stilo-z-popover) - 2);
   display: flex;
   align-items: center;
   justify-content: center;

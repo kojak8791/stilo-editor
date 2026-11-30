@@ -457,7 +457,7 @@ tab order: the keyboard path is the `image` button of the toolbar.
 | `--stilo-icon-size` | `18px` | | Icons |
 | `--stilo-popover-shadow` | `0 12px 32px rgb(0 0 0 / 0.16), 0 2px 8px rgb(0 0 0 / 0.08)` | `rgb(1 4 9 / 0.85)`, `rgb(1 4 9 / 0.6)` | Popover and find bar |
 | `--stilo-popover-blur` | `12px` | | Blur of the content behind popovers and the find bar |
-| `--stilo-z-popover` | `1000` | | Popovers; the find bar one less, so popovers open over it |
+| `--stilo-z-popover` | `1000` | | Popovers; the find bar one less, so popovers open over it, and the table handles two less, under both |
 | `--stilo-z-fullscreen` | `1040` | | The editor in full screen in browsers without the Popover API (§8); above the page's fixed bars |
 | `--stilo-menu-h1-size` … `-h6-size` | `1.5em`, `1.3em`, `1.15em`, `1em`, `1em`, `1em` | | Heading preview in the menu |
 

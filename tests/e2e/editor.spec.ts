@@ -331,6 +331,36 @@ test('tables: the resize handle on hover does not change the height of the table
   expect((await table.boundingBox())!.height).toBe(height);
 });
 
+test('tables: the handles stay under a row menu that opens upwards', async ({ page }) => {
+  await openEmpty(page);
+  await page.click('[data-item="table"]');
+  await page.click('[data-rows="3"][data-columns="2"]');
+  const cell = page.locator('.stilo-content td').nth(2);
+  const box = (await cell.boundingBox())!;
+  // No room below the row: its menu flips over the corner handle.
+  await page.setViewportSize({ width: 1280, height: Math.ceil(box.y + box.height) + 4 });
+  await cell.hover();
+  await page.locator('.stilo-table-handle--row').click();
+  const menu = page.locator('.stilo-table-handle-menu:visible');
+  await expect
+    .poll(async () => (await menu.boundingBox())!.y + (await menu.boundingBox())!.height)
+    .toBeLessThan(box.y + box.height);
+  const corner = page.locator('.stilo-table-handle--table');
+  const topmost = await corner.evaluate((element) => {
+    const menu = [...document.querySelectorAll('.stilo-table-handle-menu')].find(
+      (item) => item.getBoundingClientRect().height > 0,
+    )!;
+    const a = element.getBoundingClientRect();
+    const b = menu.getBoundingClientRect();
+    const overlaps = a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const x = (Math.max(a.left, b.left) + Math.min(a.right, b.right)) / 2;
+    const y = (Math.max(a.top, b.top) + Math.min(a.bottom, b.bottom)) / 2;
+    const hit = document.elementFromPoint(x, y);
+    return { overlaps, menu: menu.contains(hit) };
+  });
+  expect(topmost).toEqual({ overlaps: true, menu: true });
+});
+
 test('figures: insert from the dialog, a click on the image selects it, the caption is text', async ({
   page,
 }) => {
