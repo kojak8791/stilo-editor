@@ -6,6 +6,10 @@ All notable changes to `stilo-editor`. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-11-30
+
+A fix for the table handles, which covered the row menu. Only the styles change.
+
 ### Fixed
 
 - Table handles: the handles of the column and of the table were drawn over the row menu when it
@@ -197,7 +201,8 @@ First preview release.
 - Default toolbar (`stilo-editor/ui`): sticky option, keyboard navigation, special
   characters and emoji picker.
 
-[Unreleased]: https://github.com/kojak8791/stilo-editor/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/kojak8791/stilo-editor/compare/v0.5.1...HEAD
+[0.5.1]: https://github.com/kojak8791/stilo-editor/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/kojak8791/stilo-editor/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/kojak8791/stilo-editor/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/kojak8791/stilo-editor/compare/v0.3.0...v0.3.1
