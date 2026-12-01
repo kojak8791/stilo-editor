@@ -132,6 +132,7 @@ before the remaining M2 features and before collaboration.
 | T-079 | Release `stilo-editor@0.5.0` (compact toolbar, figures and image dialog, popover review): version 0.5.0, changelog, download sizes, `npm pack` check in clean Vite apps (vanilla, React 19, Vue 3.5, Svelte 5: `tsc` with `skipLibCheck: false`, build, Chromium), tag, GitHub release from the changelog | NFR-6 | done |
 | T-080 | Table handles under the menus and the find bar: they shared the `z-index` of the popovers, so the column and corner handles covered a row menu opened upwards; E2E test with the menu flipped | — | done |
 | T-081 | Release `stilo-editor@0.5.1` (table handles under the menus): version 0.5.1, changelog, packed files compared with those of 0.5.0 and tried in a clean Vite app, tag, GitHub release from the changelog | NFR-6 | done |
+| T-082 | `prosemirror-view` 1.44.0: the `posAtCoords` mocks of the drop tests return the new `affinity`; lockfile updated | — | done |
 
 ## Notes for later milestones
 

@@ -74,7 +74,7 @@ describe('drop move', () => {
 /** Drops the selection with the mouse at `pos`, through the `handleDrop` props (no layout). */
 function dropAt(editor: Editor, pos: number, move = true): boolean {
   const { view } = editor;
-  view.posAtCoords = () => ({ pos, inside: -1 });
+  view.posAtCoords = () => ({ pos, inside: -1, affinity: 0 });
   const event = new MouseEvent('drop') as DragEvent;
   return view.someProp('handleDrop', (f) => f(view, event, Slice.empty, move)) ?? false;
 }

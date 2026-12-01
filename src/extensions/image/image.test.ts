@@ -526,7 +526,7 @@ describe('Image: drop of image files', () => {
   /** Drops `files` (and `html`) at the document position `pos`. */
   function dropFiles(editor: Editor, pos: number, files: File[], html = '', moved = false) {
     const { view } = editor;
-    vi.spyOn(view, 'posAtCoords').mockReturnValue({ pos, inside: -1 });
+    vi.spyOn(view, 'posAtCoords').mockReturnValue({ pos, inside: -1, affinity: 0 });
     const event = {
       clientX: 0,
       clientY: 0,
