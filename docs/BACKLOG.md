@@ -133,6 +133,7 @@ before the remaining M2 features and before collaboration.
 | T-080 | Table handles under the menus and the find bar: they shared the `z-index` of the popovers, so the column and corner handles covered a row menu opened upwards; E2E test with the menu flipped | — | done |
 | T-081 | Release `stilo-editor@0.5.1` (table handles under the menus): version 0.5.1, changelog, packed files compared with those of 0.5.0 and tried in a clean Vite app, tag, GitHub release from the changelog | NFR-6 | done |
 | T-082 | `prosemirror-view` 1.44.0: the `posAtCoords` mocks of the drop tests return the new `affinity`; lockfile updated | — | done |
+| T-083 | Images on touch screens ([#1](https://github.com/kojak8791/stilo-editor/issues/1)): a tap selects the image or figure without taking the focus, larger touch area of the resize handles, a cancelled drag changes nothing | F-607 | done |
 
 ## Notes for later milestones
 

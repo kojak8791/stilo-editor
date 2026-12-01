@@ -421,6 +421,19 @@ li.ProseMirror-selectednode:after {
   opacity: 1;
 }
 
+/* A finger needs more than the handle: the area around it, 44px wide, drags it too. */
+@media (any-pointer: coarse) {
+  .stilo-image__handle::before {
+    content: "";
+    position: absolute;
+    inset: -12px -30px -12px -8px;
+  }
+
+  .stilo-image__handle--right::before {
+    inset: -12px -8px -12px -30px;
+  }
+}
+
 /* Placeholder: shown only while the content is editable. */
 .stilo-content[contenteditable="true"] .stilo-placeholder::before {
   content: attr(data-placeholder);

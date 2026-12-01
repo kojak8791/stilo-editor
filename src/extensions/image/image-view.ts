@@ -1,4 +1,5 @@
 import type { Node } from 'prosemirror-model';
+import { NodeSelection } from 'prosemirror-state';
 import type { EditorView, NodeView, ViewMutationRecord } from 'prosemirror-view';
 
 /** Smallest width, in pixels, that the handles give an image. */
@@ -32,6 +33,8 @@ export class ImageView implements NodeView {
   readonly contentDOM?: HTMLElement;
   private readonly img: HTMLImageElement;
   private node: Node;
+  /** Whether the last press on the image was a touch. */
+  private touched = false;
 
   constructor(
     node: Node,
@@ -42,6 +45,7 @@ export class ImageView implements NodeView {
     const box = document.createElement('span');
     box.className = 'stilo-image';
     this.img = document.createElement('img');
+    this.selectOnTap();
     box.append(this.createHandle('left'), this.img, this.createHandle('right'));
     if (node.isInline) {
       this.dom = box;
@@ -87,6 +91,26 @@ export class ImageView implements NodeView {
     }
   }
 
+  /**
+   * Selects the node on a tap: ProseMirror leaves touches to the browser, which does not select
+   * nodes. Without the `mousedown` the editor does not take the focus, which would open the
+   * virtual keyboard.
+   */
+  private selectOnTap(): void {
+    this.img.addEventListener('pointerdown', (event) => {
+      this.touched = event.pointerType === 'touch';
+    });
+    this.img.addEventListener('mousedown', (event) => {
+      if (this.touched && this.view.editable) event.preventDefault();
+    });
+    this.img.addEventListener('click', () => {
+      const pos = this.getPos();
+      if (!this.touched || !this.view.editable || pos === undefined) return;
+      const { state } = this.view;
+      this.view.dispatch(state.tr.setSelection(NodeSelection.create(state.doc, pos)));
+    });
+  }
+
   private createHandle(side: 'left' | 'right'): HTMLElement {
     const handle = document.createElement('span');
     handle.className = `stilo-image__handle stilo-image__handle--${side}`;
@@ -113,18 +137,19 @@ export class ImageView implements NodeView {
       width = Math.round(Math.min(Math.max(wanted, MIN_WIDTH), maxWidth));
       this.img.style.width = `${width}px`;
     };
-    const onUp = (): void => {
+    const onEnd = (end: PointerEvent): void => {
       document.removeEventListener('pointermove', onMove);
-      document.removeEventListener('pointerup', onUp);
-      document.removeEventListener('pointercancel', onUp);
+      document.removeEventListener('pointerup', onEnd);
+      document.removeEventListener('pointercancel', onEnd);
       this.img.style.removeProperty('width');
-      if (width !== null) {
+      // A cancelled drag (the browser took the gesture) changes nothing.
+      if (width !== null && end.type === 'pointerup') {
         this.setSize(width, Number.isFinite(ratio) ? Math.round(width * ratio) : null);
       }
     };
     document.addEventListener('pointermove', onMove);
-    document.addEventListener('pointerup', onUp);
-    document.addEventListener('pointercancel', onUp);
+    document.addEventListener('pointerup', onEnd);
+    document.addEventListener('pointercancel', onEnd);
   }
 
   /** Sets `width` and `height`; attribute steps keep the node selected. */

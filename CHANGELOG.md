@@ -6,6 +6,13 @@ All notable changes to `stilo-editor`. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Images on touch screens: a tap selects the image again (no longer with `prosemirror-view` 1.43)
+  without giving the focus to the editor, the resize handles have a larger touch area, and a drag
+  cancelled by the browser no longer changes the size
+  ([#1](https://github.com/kojak8791/stilo-editor/issues/1)).
+
 ## [0.5.1] - 2026-11-30
 
 A fix for the table handles, which covered the row menu. Only the styles change.

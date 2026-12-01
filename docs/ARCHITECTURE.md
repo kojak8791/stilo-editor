@@ -417,7 +417,10 @@ content: `getHTML()` comes from the schema's `toDOM` (§7), not from the editor'
   `figure.stilo-figure` holding that span and its caption in a `div` (the content element:
   ProseMirror removes what else a content element holds), with `stilo-figure--empty` while the
   caption is empty. ProseMirror selects a node on a click only when it is an atom: the `Image`
-  extension selects a figure on a click on its image (`handleClickOn`).
+  extension selects a figure on a click on its image (`handleClickOn`). ProseMirror ignores
+  touches: `ImageView` selects its node on a tap, and prevents the `mousedown` so that the editor
+  does not take the focus (virtual keyboard). With `any-pointer: coarse` the handles have a 44px
+  wide touch area.
 
 ### 6.5 Changes to many nodes
 

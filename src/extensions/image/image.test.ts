@@ -197,6 +197,52 @@ describe('Image: resize handles', () => {
     document.dispatchEvent(new PointerEvent('pointerup'));
     expect(img.style.width).toBe('');
   });
+
+  it('a cancelled drag changes nothing', () => {
+    const { editor, img, handle } = setup();
+    handle('right').dispatchEvent(
+      new PointerEvent('pointerdown', { clientX: 0, button: 0, bubbles: true }),
+    );
+    document.dispatchEvent(new PointerEvent('pointermove', { clientX: 20 }));
+    document.dispatchEvent(new PointerEvent('pointercancel'));
+    expect(img.style.width).toBe('');
+    expect(editor.getHTML()).toBe('<p>a<img src="a.png">b</p>');
+  });
+});
+
+describe('Image: tap', () => {
+  afterEach(() => {
+    document.body.replaceChildren();
+  });
+
+  /** Taps the image; tells whether the `mousedown`, which gives the focus, was prevented. */
+  function tap(editor: Editor, pointerType = 'touch'): boolean {
+    const img = editor.view.dom.querySelector('img')!;
+    img.dispatchEvent(new PointerEvent('pointerdown', { pointerType, bubbles: true }));
+    // Not bubbling: only the node view is tested, jsdom lacks the layout ProseMirror needs.
+    const mousedown = new MouseEvent('mousedown', { cancelable: true });
+    img.dispatchEvent(mousedown);
+    img.dispatchEvent(new MouseEvent('click'));
+    return mousedown.defaultPrevented;
+  }
+
+  it.each([
+    ['an image', '<p>|a<img src="a.png">b</p>', 2],
+    ['a figure', '<p>|a</p><figure><img src="a.png"><figcaption>c</figcaption></figure>', 3],
+  ])('selects %s without taking the focus', (_name, html, pos) => {
+    const editor = createTestEditor({ html });
+    expect(tap(editor)).toBe(true);
+    expect(editor.state.selection).toBeInstanceOf(NodeSelection);
+    expect(editor.state.selection.from).toBe(pos);
+  });
+
+  it('leaves the mouse to ProseMirror, and does nothing when not editable', () => {
+    const editor = createTestEditor({ html: '<p>|a<img src="a.png">b</p>' });
+    expect(tap(editor, 'mouse')).toBe(false);
+    editor.setEditable(false);
+    expect(tap(editor)).toBe(false);
+    expect(editor.state.selection).not.toBeInstanceOf(NodeSelection);
+  });
 });
 
 const FIGURE = '<figure><img src="a.png"><figcaption>cap</figcaption></figure>';
