@@ -134,6 +134,7 @@ before the remaining M2 features and before collaboration.
 | T-081 | Release `stilo-editor@0.5.1` (table handles under the menus): version 0.5.1, changelog, packed files compared with those of 0.5.0 and tried in a clean Vite app, tag, GitHub release from the changelog | NFR-6 | done |
 | T-082 | `prosemirror-view` 1.44.0: the `posAtCoords` mocks of the drop tests return the new `affinity`; lockfile updated | — | done |
 | T-083 | Images on touch screens ([#1](https://github.com/kojak8791/stilo-editor/issues/1)): a tap selects the image or figure without taking the focus, larger touch area of the resize handles, a cancelled drag changes nothing | F-607 | done |
+| T-084 | Release `stilo-editor@0.5.2` (images on touch screens): version 0.5.2, changelog, packed files compared with those of 0.5.1 and tried in a clean Vite app, tag, GitHub release from the changelog | NFR-6 | done |
 
 ## Notes for later milestones
 

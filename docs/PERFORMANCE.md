@@ -162,24 +162,24 @@ functions are on `window.__stilo` in the browser console, e.g.
 
 ## Download size
 
-What an app built with Vite downloads, measured on 2026-11-26 with `npm run size`:
+What an app built with Vite downloads, measured on 2026-12-01 with `npm run size`:
 
 | App | Minified | Gzip |
 |---|---|---|
-| Minimal: `Document`, `Text`, `Paragraph`, `Bold` | 272.1 kB | 86.8 kB |
-| Core and `defaultExtensions` | 351.0 kB | 111.1 kB |
-| Core, `defaultExtensions` and the default UI | 448.0 kB | 139.6 kB |
+| Minimal: `Document`, `Text`, `Paragraph`, `Bold` | 272.9 kB | 87.2 kB |
+| Core and `defaultExtensions` | 352.3 kB | 111.6 kB |
+| Core, `defaultExtensions` and the default UI | 449.3 kB | 140.0 kB |
 | … plus, on the first opening of the character picker | 21.2 kB | 7.1 kB |
-| React app with `useStiloEditor` and `defaultExtensions`, React excluded | 351.4 kB | 111.3 kB |
-| React app with `StiloEditor`, React excluded | 450.4 kB | 140.4 kB |
-| Vue app with `useStiloEditor` and `defaultExtensions`, Vue excluded | 351.4 kB | 111.2 kB |
-| Vue app with `StiloEditor`, Vue excluded | 450.7 kB | 140.5 kB |
-| Svelte app with the `stiloEditor` action and `defaultExtensions`, Svelte excluded | 351.1 kB | 111.2 kB |
-| Svelte app with `StiloEditor`, Svelte excluded | 450.8 kB | 140.5 kB |
+| React app with `useStiloEditor` and `defaultExtensions`, React excluded | 352.8 kB | 111.8 kB |
+| React app with `StiloEditor`, React excluded | 451.7 kB | 140.9 kB |
+| Vue app with `useStiloEditor` and `defaultExtensions`, Vue excluded | 352.7 kB | 111.8 kB |
+| Vue app with `StiloEditor`, Vue excluded | 452.0 kB | 141.0 kB |
+| Svelte app with the `stiloEditor` action and `defaultExtensions`, Svelte excluded | 352.5 kB | 111.7 kB |
+| Svelte app with `StiloEditor`, Svelte excluded | 452.1 kB | 141.0 kB |
 
 Most of it is ProseMirror, which every app needs, and DOMPurify, which sanitizes the HTML. The
 styles of the default UI (`ui.css`) add 4.2 kB gzip, those of the content (`content.css`)
-1.9 kB. `npm run size` builds the library, bundles these apps from `dist/` like a
+2.0 kB. `npm run size` builds the library, bundles these apps from `dist/` like a
 consumer would, and fails if the minimal app contains packages that only unused extensions need,
 or the React, Vue or Svelte app with the primitive alone (`useStiloEditor`, `stiloEditor`)
 contains the default UI.

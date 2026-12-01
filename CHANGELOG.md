@@ -6,12 +6,17 @@ All notable changes to `stilo-editor`. The format follows
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-01
+
+A fix for images on touch screens: they can be selected with a tap and resized with a finger.
+
 ### Fixed
 
-- Images on touch screens: a tap selects the image again (no longer with `prosemirror-view` 1.43)
-  without giving the focus to the editor, the resize handles have a larger touch area, and a drag
-  cancelled by the browser no longer changes the size
-  ([#1](https://github.com/kojak8791/stilo-editor/issues/1)).
+- Images on touch screens ([#1](https://github.com/kojak8791/stilo-editor/issues/1)): a tap selects
+  the image without opening the virtual keyboard. It had stopped working with `prosemirror-view`
+  1.43 and later.
+- Images on touch screens: the resize handles have a larger touch area, and a drag cancelled by the
+  browser no longer changes the size.
 
 ## [0.5.1] - 2026-11-30
 
@@ -208,7 +213,8 @@ First preview release.
 - Default toolbar (`stilo-editor/ui`): sticky option, keyboard navigation, special
   characters and emoji picker.
 
-[Unreleased]: https://github.com/kojak8791/stilo-editor/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/kojak8791/stilo-editor/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/kojak8791/stilo-editor/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/kojak8791/stilo-editor/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/kojak8791/stilo-editor/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/kojak8791/stilo-editor/compare/v0.3.1...v0.4.0
