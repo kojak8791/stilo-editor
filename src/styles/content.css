@@ -279,6 +279,24 @@ li.ProseMirror-selectednode:after {
   border-top: 1px solid var(--stilo-color-border, #d1d9e0);
 }
 
+/*
+ * A finger cannot hit a 1px line: a tap on the margins around it selects it too. The area must
+ * not be clipped by the containment of the top-level blocks (below).
+ */
+@media (any-pointer: coarse) {
+  .stilo-content[contenteditable="true"] hr {
+    position: relative;
+    overflow: visible;
+    content-visibility: visible;
+  }
+
+  .stilo-content[contenteditable="true"] hr::after {
+    content: "";
+    position: absolute;
+    inset: -1em 0;
+  }
+}
+
 .stilo-content code {
   padding: 0.1em 0.3em;
   border-radius: 0.25em;

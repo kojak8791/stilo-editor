@@ -6,6 +6,14 @@ All notable changes to `stilo-editor`. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Touch screens: a tap selects a horizontal rule again and runs the click handlers of extensions.
+  `prosemirror-view` 1.43 and 1.44.0 had stopped doing it; 1.44.1 fixes it. Apps that installed
+  Stilo before get the fix with `npm update prosemirror-view`.
+- Touch screens: a tap on the empty space around a horizontal rule selects it too, since a finger
+  can hardly hit a 1px line. The rule looks the same.
+
 ## [0.5.2] - 2026-12-01
 
 A fix for images on touch screens: they can be selected with a tap and resized with a finger.

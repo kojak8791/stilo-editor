@@ -92,9 +92,8 @@ export class ImageView implements NodeView {
   }
 
   /**
-   * Selects the node on a tap: ProseMirror leaves touches to the browser, which does not select
-   * nodes. Without the `mousedown` the editor does not take the focus, which would open the
-   * virtual keyboard.
+   * Selects the node on a tap. ProseMirror would select it too, but it would also give the focus
+   * to the editor, which opens the virtual keyboard: ProseMirror ignores a prevented `mousedown`.
    */
   private selectOnTap(): void {
     this.img.addEventListener('pointerdown', (event) => {
